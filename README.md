@@ -4,7 +4,7 @@ A collection of hands-on demos and experiments I built during a freelance AI tra
 
 > **Portfolio note:** This is a supporting learning repo (demos/experiments), not a single production product.  
 > For polished, end-to-end portfolio projects, see: **SATCOM NGP RAG Assistant**, **AI E-Commerce Support Agent**, and **Local Inference Benchmarking**.  
-> Freelance case study/write-up: [ADD LINK]
+> Freelance case study/write-up: https://docs.google.com/document/d/1ni_99lKSc-I8X-PUXILoDGBUVYZ4NQwRftbzOR2NKG8/edit?usp=sharing
 
 ---
 
@@ -17,11 +17,6 @@ Students often understand AI concepts conceptually but struggle to connect them 
 - **Trainer:** live demos during/after concept explanation
 - **Students:** starting point to run, modify, break, and build their own mini-projects
 
-<!-- Replace with real evidence -->
-
-**Usage evidence:** [ADD: cohort size/sessions, examples of student extensions, feedback]
-
----
 
 ## Learning Progression (What’s Inside)
 
@@ -133,7 +128,7 @@ streamlit run RAGstage1/streamlit_app.py
 
 - This is a learning/demo workspace, not a production system.
 - Some experiments (especially RAG stage 2 / agents) may be incomplete or require cleanup.
-- The `Agents/` folder includes workshop starter code used as a base; my contribution there was [ADD WHAT YOU MODIFIED/EXTENDED].
+- The `Agents/` folder includes workshop starter code used as a base.
 - No unified test suite or standardized evaluation across all demos.
 
 ## Next Improvements (if I productionize this repo)
