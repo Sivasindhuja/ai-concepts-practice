@@ -1,146 +1,148 @@
-# Rule-Based Chatbots to AI Agents
+# AI Concepts Practice (Learning Demos for Training)
 
-This repository contains my hands-on practice while learning different concepts in AI development. It documents my progression from basic rule-based chatbots to LLM-powered applications, Retrieval-Augmented Generation (RAG), and AI agents.
+A collection of hands-on demos and experiments I built during a freelance AI training engagement to help students move from **concepts -> runnable code -> RAG/agent experiments**.
 
-The repository includes experiments, practice scripts, notebooks, and workshop starter code that I worked on and extended while learning.
+> **Portfolio note:** This is a supporting learning repo (demos/experiments), not a single production product.  
+> For polished, end-to-end portfolio projects, see: **SATCOM NGP RAG Assistant**, **AI E-Commerce Support Agent**, and **Local Inference Benchmarking**.  
+> Freelance case study/write-up: [ADD LINK]
 
-## Learning Progression
+---
 
-### 1. Rule-Based Chatbot
+## Why I Built This
 
-Started with a basic customer-support chatbot using Python, Streamlit, and regular expressions.
+Students often understand AI concepts conceptually but struggle to connect them to working implementations. I built this repo as a progressive set of runnable demos the trainer could use in sessions and students could extend.
 
-- Identified user queries using predefined patterns.
-- Returned predefined responses for common questions.
-- Handled topics such as greetings, order status, shipping, returns, and payment methods.
-- Maintained conversation history using Streamlit session state.
+## Who Used It
 
-**Concepts explored:** Rule-based conversation flow, regex pattern matching, conditional logic, and chat history.
+- **Trainer:** live demos during/after concept explanation
+- **Students:** starting point to run, modify, break, and build their own mini-projects
 
-### 2. Gemini-Powered Chatbot
+<!-- Replace with real evidence -->
 
-Extended the chatbot approach by integrating Google's Gemini model.
+**Usage evidence:** [ADD: cohort size/sessions, examples of student extensions, feedback]
 
-- Used the Google GenAI SDK to generate responses.
-- Added system instructions containing store policies and chatbot behaviour.
-- Maintained conversation history across interactions.
-- Restricted responses to the customer-support domain through instructions.
+---
 
-**Concepts explored:** LLM integration, prompt engineering, system instructions, and conversational context.
+## Learning Progression (What’s Inside)
 
-### 3. RAG — Stage 1
+### 1. Rule-Based Chatbot (`chatbots/Rulebased.py`)
 
-Moved from answering questions using general model knowledge to answering questions using information from PDF documents.
+**Goal:** show baseline chatbot logic before LLMs.  
+**Concepts:** regex intent matching, rule routing, Streamlit session state, deterministic responses.
 
-Implemented a basic RAG pipeline:
+### 2. Gemini-Powered Chatbot (`chatbots/geminiresponse.py`)
 
-1. Extracted text from PDF documents using PyPDF.
-2. Split the extracted text into smaller chunks.
-3. Generated embeddings using `sentence-transformers/all-MiniLM-L6-v2`.
-4. Stored embeddings in ChromaDB.
-5. Retrieved relevant chunks for a user's question.
-6. Passed the retrieved context to Gemini to generate an answer.
+**Goal:** show LLM-based response generation with guardrails.  
+**Concepts:** Gemini SDK integration, system instructions, conversation history, domain restriction.
 
-Also created a Streamlit interface to interact with the RAG pipeline and inspect retrieved chunks.
+### 3. RAG — Stage 1 (`RAGstage1/`)
 
-**Concepts explored:** Document ingestion, text chunking, embeddings, vector databases, semantic retrieval, and context-grounded generation.
+**Goal:** move from “model knows” to “model answers from provided docs”.  
+**Pipeline:** PDF load -> chunk -> embeddings (`all-MiniLM-L6-v2`) -> ChromaDB -> retrieve -> Gemini answer.  
+**UI:** Streamlit app for asking questions and inspecting retrieved chunks.
 
-### 4. RAG — Stage 2
+### 4. RAG — Stage 2 (`RAGstage2/`)
 
-Experimented with improving retrieval beyond basic vector similarity search.
+**Goal:** experiment with retrieval quality improvements.  
+**Experiments:** hybrid retrieval (vector + BM25), query expansion, reranking (Cohere), context construction, RAGAS evaluation script.  
+**Note:** Some parts are experimental and may require cleanup/config alignment.
 
-Explored a hybrid retrieval pipeline involving:
+### 5. Chunking Strategies (`chunkingPractise/`)
 
-- Vector search using ChromaDB.
-- Keyword-based retrieval using BM25.
-- Query expansion using Gemini.
-- Reranking using Cohere's reranking model.
-- Context construction and answer generation using Gemini.
+**Goal:** demonstrate how chunking affects retrieval.  
+**Includes:** fixed-size, recursive, custom separators, semantic chunking.
 
-Also included a golden question dataset and a separate evaluation script to explore RAG evaluation using RAGAS metrics.
+### 6. Agents / LangGraph (`Agents/`)
 
-**Concepts explored:** Hybrid search, BM25, query expansion, reranking, retrieval pipelines, and RAG evaluation.
+**Goal:** introduce agent/workflow patterns.  
+**Note:** Contains workshop starter code I used as a base for learning/extension (not fully original from scratch).  
+<!-- If you modified/extended it, list what you changed below. -->
 
-*Note: The evaluation script represents an evaluation experiment; its integration with the current RAG pipeline may require further work.*
-
-### 5. Chunking Strategies
-
-Practised different ways of splitting documents before embedding and retrieval.
-
-The experiments include:
-
-- Fixed-length chunking.
-- Recursive character splitting.
-- Recursive splitting with custom separators.
-- Semantic chunking using embeddings and LangChain's `SemanticChunker`.
-
-Used PDF documents to observe how different chunking approaches divide content.
-
-**Concepts explored:** Chunk size, overlap, separators, semantic boundaries, and their role in document retrieval.
-
-### 6. AI Agents and LangGraph
-
-Explored AI agent development through workshop exercises.
-
-The `Agents` directory contains starter code provided during a workshop, which I used as a starting point to build on and experiment with.
-
-The exercises include projects related to:
-
-- Beginner-level agent concepts.
-- Podcast generation.
-- Podcast-related workflows using LangGraph.
-
-**Concepts explored:** AI agents, agent workflows, LangGraph, and building on existing starter implementations.
+---
 
 ## Repository Structure
 
 ```text
 .
-├── Agents/
-│   ├── begginer/
-│   ├── podcaster/
-│   └── podcaster-langgraph/
-│
-├── RAGstage1/
-│   ├── rag.py
-│   └── streamlit_app.py
-│
-├── RAGstage2/
-│   ├── rag.py
-│   ├── evaluationRAG.py
-│   ├── golden_dataset.csv
-│   └── config/
-│
-├── chatbots/
-│   ├── Rulebased.py
-│   └── geminiresponse.py
-│
-├── chunkingPractise/
-│   ├── chunking_demo.py
-│   └── chunking_strategies.ipynb
-│
-└── documents/
-    └── PDF practice documents
+├── Agents/                  # Agent/LangGraph workshop starters + experiments
+├── RAGstage1/               # Basic RAG pipeline + Streamlit UI
+├── RAGstage2/               # Hybrid retrieval / reranking / eval experiments
+├── chatbots/                # Rule-based and Gemini chatbot demos
+├── chunkingPractise/        # Chunking strategy demos/notebook
+└── documents/               # Practice PDFs
 ```
 
-## Technologies and Libraries
+## Setup (Local)
 
-- **Language:** Python
-- **UI:** Streamlit
-- **LLMs:** Google Gemini
-- **Embeddings:** Sentence Transformers
-- **Vector Database:** ChromaDB
-- **Retrieval:** BM25, semantic search
-- **Reranking:** Cohere
-- **Document Processing:** PyPDF
-- **Text Splitting:** LangChain
-- **Evaluation:** RAGAS
-- **Agent Workflows:** LangGraph
+This repo contains multiple demos; each folder may have different dependencies.
 
-## Purpose
+### Prerequisites
 
-This repository is a record of my practical learning and experimentation with AI application development.
+- Python 3.10+ (recommended)
+- API keys for demos you run (e.g., Gemini, Cohere) as needed
 
-It reflects how I explored different approaches, starting with simple chatbot logic, moving towards LLM-based applications and RAG pipelines, and then experimenting with AI agents and workflow orchestration.
+### Basic Setup
 
-The code is maintained as a learning workspace, so not every experiment or script represents a finished or production-ready implementation.
+```bash
+git clone https://github.com/Sivasindhuja/ai-concepts-practice.git
+cd ai-concepts-practice
+python -m venv .venv
+
+# activate venv
+pip install -r requirements.txt  # if present
+```
+
+If there is no single `requirements.txt`, install per demo:
+
+```bash
+pip install streamlit python-dotenv pypdf sentence-transformers chromadb google-genai langchain rank-bm25 cohere ragas
+```
+
+<!-- Replace with exact deps you actually used. -->
+
+### Environment Variables (`.env`)
+
+```env
+GEMINI_API_KEY=your_key_here
+COHERE_API_KEY=your_key_here   # only for reranking demo
+```
+
+## How to Run (Examples)
+
+```bash
+# Rule-based chatbot
+streamlit run chatbots/Rulebased.py
+
+# Gemini chatbot
+streamlit run chatbots/geminiresponse.py
+
+# RAG Stage 1 UI
+streamlit run RAGstage1/streamlit_app.py
+```
+
+<!-- Add exact commands for RAGstage2 / agents if you want them showcased -->
+
+## What This Repo Demonstrates (for Interviewers)
+
+- Progression from deterministic systems -> LLM apps -> RAG -> agent workflows
+- Practical understanding of chunking/retrieval trade-offs
+- Ability to build runnable teaching demos, not just slides
+- Experiment mindset (including partial/iterative work)
+
+## Limitations / Honesty Notes
+
+- This is a learning/demo workspace, not a production system.
+- Some experiments (especially RAG stage 2 / agents) may be incomplete or require cleanup.
+- The `Agents/` folder includes workshop starter code used as a base; my contribution there was [ADD WHAT YOU MODIFIED/EXTENDED].
+- No unified test suite or standardized evaluation across all demos.
+
+## Next Improvements (if I productionize this repo)
+
+- Add per-folder `requirements.txt` and one-command run scripts
+- Add a small eval dataset for RAG demos
+- Add screenshots/GIFs for each demo
+- Separate “workshop starter” vs “my implementation” clearly
+
+## My Role
+
+I built and organized these demos for a freelance AI training engagement (except where noted, e.g., workshop starter code), and used them to teach practical AI implementation concepts.
