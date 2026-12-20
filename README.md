@@ -5,7 +5,9 @@ A collection of hands-on demos and experiments I built during a freelance AI tra
 > **Portfolio note:** This is a supporting learning repo (demos/experiments), not a single production product.  
 > For polished, end-to-end portfolio projects, see: **SATCOM NGP RAG Assistant**, **AI E-Commerce Support Agent**, and **Local Inference Benchmarking**.
 > https://github.com/Sivasindhuja/RAG
+> 
 > https://github.com/Sivasindhuja/Local_Inference_Benchmarking
+> 
 > Freelance case study/write-up: https://docs.google.com/document/d/1ni_99lKSc-I8X-PUXILoDGBUVYZ4NQwRftbzOR2NKG8/edit?usp=sharing
 
 ---
