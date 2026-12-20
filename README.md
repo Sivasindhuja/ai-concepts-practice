@@ -3,7 +3,9 @@
 A collection of hands-on demos and experiments I built during a freelance AI training engagement to help students move from **concepts -> runnable code -> RAG/agent experiments**.
 
 > **Portfolio note:** This is a supporting learning repo (demos/experiments), not a single production product.  
-> For polished, end-to-end portfolio projects, see: **SATCOM NGP RAG Assistant**, **AI E-Commerce Support Agent**, and **Local Inference Benchmarking**.  
+> For polished, end-to-end portfolio projects, see: **SATCOM NGP RAG Assistant**, **AI E-Commerce Support Agent**, and **Local Inference Benchmarking**.
+> https://github.com/Sivasindhuja/RAG
+> https://github.com/Sivasindhuja/Local_Inference_Benchmarking
 > Freelance case study/write-up: https://docs.google.com/document/d/1ni_99lKSc-I8X-PUXILoDGBUVYZ4NQwRftbzOR2NKG8/edit?usp=sharing
 
 ---
@@ -50,10 +52,8 @@ Students often understand AI concepts conceptually but struggle to connect them 
 ### 6. Agents / LangGraph (`Agents/`)
 
 **Goal:** introduce agent/workflow patterns.  
-**Note:** Contains workshop starter code I used as a base for learning/extension (not fully original from scratch).  
-<!-- If you modified/extended it, list what you changed below. -->
+**Note:**  Contains workshop starter code that I kept as part of my learning/practice during the training engagement. I did not modify this workshop code; it is included for reference, not as my original implementation.
 
----
 
 ## Repository Structure
 
